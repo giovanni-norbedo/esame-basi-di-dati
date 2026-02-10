@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Home - NBA Tickets{% endblock %}
+{% block content %}
+    <h1 class="text-3xl font-bold mb-4">Benvenuto su NBA Tickets</h1>
+    {% if session.user %}
+        <p class="text-lg">Ciao, <span class="font-semibold">{{ session.user }}</span>!</p>
+    {% else %}
+        <p class="text-lg">Accedi o registrati per acquistare i biglietti delle partite NBA!</p>
+    {% endif %}
+{% endblock %} 

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}NBA Tickets{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-blue-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-4">
+            <a href="{{ url_for('home') }}" class="font-bold text-lg hover:underline">NBA Tickets</a>
+            {% if session.user %}
+                <a href="{{ url_for('partite') }}" class="hover:underline">Partite</a>
+                <a href="{{ url_for('miei_biglietti') }}" class="hover:underline">I miei biglietti</a>
+                <a href="{{ url_for('logout') }}" class="hover:underline">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="hover:underline">Login</a>
+                <a href="{{ url_for('registrazione') }}" class="hover:underline">Registrazione</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="container mx-auto mt-8 p-4 bg-white rounded shadow">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <ul class="mb-4">
+              {% for message in messages %}
+                <li class="text-red-600 font-semibold">{{ message }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html> 

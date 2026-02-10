@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% block title %}Admin - NBA Tickets{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-6">Pannello Admin</h1>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Utenti</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Email</th>
+            <th class="border px-2 py-1">Nome</th>
+            <th class="border px-2 py-1">Cognome</th>
+            <th class="border px-2 py-1">Telefono</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for u in utenti %}
+        <tr>
+            <td class="border px-2 py-1">{{ u.utente_id }}</td>
+            <td class="border px-2 py-1">{{ u.email }}</td>
+            <td class="border px-2 py-1">{{ u.nome }}</td>
+            <td class="border px-2 py-1">{{ u.cognome }}</td>
+            <td class="border px-2 py-1">{{ u.telefono }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Squadre</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Nome</th>
+            <th class="border px-2 py-1">Allenatore</th>
+            <th class="border px-2 py-1">Logo</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for s in squadre %}
+        <tr>
+            <td class="border px-2 py-1">{{ s.squadra_id }}</td>
+            <td class="border px-2 py-1">{{ s.nome }}</td>
+            <td class="border px-2 py-1">{{ s.allenatore }}</td>
+            <td class="border px-2 py-1">{% if s.logo_url %}<img src="{{ s.logo_url }}" alt="logo" class="h-8">{% else %}-{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Stadi</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Nome</th>
+            <th class="border px-2 py-1">Indirizzo</th>
+            <th class="border px-2 py-1">Capacità</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for st in stadi %}
+        <tr>
+            <td class="border px-2 py-1">{{ st.stadio_id }}</td>
+            <td class="border px-2 py-1">{{ st.nome }}</td>
+            <td class="border px-2 py-1">{{ st.indirizzo }}</td>
+            <td class="border px-2 py-1">{{ st.capacita }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Giocatori</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Squadra</th>
+            <th class="border px-2 py-1">Nome</th>
+            <th class="border px-2 py-1">Cognome</th>
+            <th class="border px-2 py-1">Ruolo</th>
+            <th class="border px-2 py-1">Maglia</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for g in giocatori %}
+        <tr>
+            <td class="border px-2 py-1">{{ g.giocatore_id }}</td>
+            <td class="border px-2 py-1">{{ g.squadra_nome }}</td>
+            <td class="border px-2 py-1">{{ g.nome }}</td>
+            <td class="border px-2 py-1">{{ g.cognome }}</td>
+            <td class="border px-2 py-1">{{ g.ruolo }}</td>
+            <td class="border px-2 py-1">{{ g.numero_maglia }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Spettacoli</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Partita</th>
+            <th class="border px-2 py-1">Nome</th>
+            <th class="border px-2 py-1">Tipo</th>
+            <th class="border px-2 py-1">Data</th>
+            <th class="border px-2 py-1">Durata (min)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sp in spettacoli %}
+        <tr>
+            <td class="border px-2 py-1">{{ sp.spettacolo_id }}</td>
+            <td class="border px-2 py-1">{{ sp.partita_id }}</td>
+            <td class="border px-2 py-1">{{ sp.nome }}</td>
+            <td class="border px-2 py-1">{{ sp.tipo }}</td>
+            <td class="border px-2 py-1">{{ sp.timestamp.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td class="border px-2 py-1">{{ sp.durata_minuti }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Partite</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Data</th>
+            <th class="border px-2 py-1">Stadio</th>
+            <th class="border px-2 py-1">Squadre</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in partite %}
+        <tr>
+            <td class="border px-2 py-1">{{ p.partita_id }}</td>
+            <td class="border px-2 py-1">{{ p.timestamp.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td class="border px-2 py-1">{{ p.stadio }}</td>
+            <td class="border px-2 py-1">{{ p.squadre or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Biglietti</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Partita</th>
+            <th class="border px-2 py-1">Settore</th>
+            <th class="border px-2 py-1">Posto</th>
+            <th class="border px-2 py-1">Prezzo</th>
+            <th class="border px-2 py-1">Disponibile</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in biglietti %}
+        <tr>
+            <td class="border px-2 py-1">{{ b.biglietto_id }}</td>
+            <td class="border px-2 py-1">{{ b.partita_id }}</td>
+            <td class="border px-2 py-1">{{ b.settore }}</td>
+            <td class="border px-2 py-1">{{ b.posto }}</td>
+            <td class="border px-2 py-1">{{ b.prezzo }} €</td>
+            <td class="border px-2 py-1">{% if b.disponibile %}<span class="text-green-600 font-semibold">Sì{% else %}<span class="text-red-600">No{% endif %}</span></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Acquisti</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">ID</th>
+            <th class="border px-2 py-1">Utente</th>
+            <th class="border px-2 py-1">Importo</th>
+            <th class="border px-2 py-1">Metodo</th>
+            <th class="border px-2 py-1">Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in acquisti %}
+        <tr>
+            <td class="border px-2 py-1">{{ a.acquisto_id }}</td>
+            <td class="border px-2 py-1">{{ a.email }}</td>
+            <td class="border px-2 py-1">{{ a.importo }} €</td>
+            <td class="border px-2 py-1">
+                {% if a.metodo == 'carta_credito' %}
+                    <span class="bg-blue-600 text-white px-2 py-1 rounded">Carta di credito</span>
+                {% elif a.metodo == 'paypal' %}
+                    <span class="bg-yellow-400 text-black px-2 py-1 rounded">PayPal</span>
+                {% elif a.metodo == 'bonifico' %}
+                    <span class="bg-green-600 text-white px-2 py-1 rounded">Bonifico</span>
+                {% else %}
+                    <span class="bg-gray-500 text-white px-2 py-1 rounded">Altro</span>
+                {% endif %}
+            </td>
+            <td class="border px-2 py-1">{{ a.timestamp.strftime('%d/%m/%Y %H:%M') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2 class="text-xl font-semibold mt-6 mb-2">Acquisti e Biglietti (raggruppato)</h2>
+<table class="min-w-full border mb-6 text-sm">
+    <thead class="bg-blue-100">
+        <tr>
+            <th class="border px-2 py-1">Acquisto ID</th>
+            <th class="border px-2 py-1">Utente</th>
+            <th class="border px-2 py-1">Data Acquisto</th>
+            <th class="border px-2 py-1">Biglietti acquistati</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for acquisto in acquisti_biglietti_raggruppato %}
+        <tr>
+            <td class="border px-2 py-1 align-top">{{ acquisto.acquisto_id }}</td>
+            <td class="border px-2 py-1 align-top">{{ acquisto.email }}</td>
+            <td class="border px-2 py-1 align-top">{{ acquisto.data_acquisto }}</td>
+            <td class="border px-2 py-1">
+                <ul class="list-disc ml-4">
+                {% for b in acquisto.biglietti %}
+                    <li><b>ID:</b> {{ b.biglietto_id }} | <b>Partita:</b> {{ b.partita }} | <b>Settore:</b> {{ b.settore }} | <b>Posto:</b> {{ b.posto }}</li>
+                {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %} 

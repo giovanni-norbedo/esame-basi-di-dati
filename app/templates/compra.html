@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Compra Biglietti - NBA Tickets{% endblock %}
+{% block content %}
+    <h1 class="text-2xl font-bold mb-2">Compra Biglietti per {{ partita['squadre'] }}</h1>
+    <h2 class="text-lg mb-4">Stadio: {{ partita['stadio'] }}</h2>
+    <form method="post">
+        <table class="min-w-full border mb-4">
+            <thead>
+                <tr class="bg-blue-100">
+                    <th class="px-2 py-1 border">Settore</th>
+                    <th class="px-2 py-1 border">Posto</th>
+                    <th class="px-2 py-1 border">Prezzo</th>
+                    <th class="px-2 py-1 border">Disponibile</th>
+                    <th class="px-2 py-1 border">Seleziona</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for biglietto in biglietti %}
+                <tr class="text-center">
+                    <td class="border px-2 py-1">{{ biglietto['settore'] }}</td>
+                    <td class="border px-2 py-1">{{ biglietto['posto'] }}</td>
+                    <td class="border px-2 py-1">{{ biglietto['prezzo'] }} €</td>
+                    <td class="border px-2 py-1">{% if biglietto['disponibile'] %}<span class="text-green-600 font-semibold">Sì</span>{% else %}<span class="text-red-600">No</span>{% endif %}</td>
+                    <td class="border px-2 py-1">{% if biglietto['disponibile'] %}<input type="checkbox" name="biglietti" value="{{ biglietto['biglietto_id'] }}">{% endif %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if not almeno_uno_disponibile %}
+            <div class="text-red-600 font-semibold mb-4">Nessun biglietto disponibile per questa partita.</div>
+        {% endif %}
+        <div class="mb-4">
+            <label class="block font-semibold mb-1">Metodo di pagamento:</label>
+            <select name="metodo" class="border rounded px-2 py-1 w-full" required>
+                <option value="">Seleziona...</option>
+                <option value="carta_credito">Carta di credito</option>
+                <option value="paypal">PayPal</option>
+                <option value="bonifico">Bonifico</option>
+                <option value="altro">Altro</option>
+            </select>
+        </div>
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800" {% if not almeno_uno_disponibile %}disabled class="opacity-50 cursor-not-allowed"{% endif %}>Acquista</button>
+    </form>
+    {% if message %}<p class="text-red-600 mt-2">{{ message }}</p>{% endif %}
+{% endblock %} 
